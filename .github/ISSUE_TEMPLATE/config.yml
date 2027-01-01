@@ -1,6 +1,6 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Hex, программа для диктовки
+  - name: Hex, приложение для голосового ввода
     url: https://github.com/anomalyco/hex/issues
     about: Если проблема связана с самим Hex (окно, клавиши, вставка текста), а не с TinyASR.
   - name: tinyasr-server, сервер и модели

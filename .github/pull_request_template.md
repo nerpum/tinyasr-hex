@@ -5,7 +5,7 @@
 ## Как проверить
 
 - [ ] `install.ps1` проходит на чистой папке (запуск с `-SkipHex -NoAutostart -InstallDir <временная папка>`)
-- [ ] `start-server.cmd` поднимает сервер, карточка появляется при диктовке Hex
+- [ ] `start-server.cmd` поднимает сервер, карточка появляется при распознавании речи в Hex
 - [ ] `python -m py_compile live-overlay.py`
 - [ ] Если менялся словарь. В `vocabulary/lexicon.txt` не больше 128 терминов и 4 КБ, дублей нет
 
