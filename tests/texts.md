@@ -139,7 +139,7 @@ tests with Playwright.
 live-режим, посмотри доклад в VidIQ и проверь ролик на YouTube. Закажи кофе в Coffee House
 на Пятой авеню.
 
-Контрольные слова. Полина, Семён, Figma, Telegram, YouTube, VPN, Claude Code, OpenCode, Codex, Gemini, Antigravity, live, VidIQ.
+Контрольные слова. Анна, Иван, Figma, Telegram, YouTube, VPN, Claude Code, OpenCode, Codex, Gemini, Antigravity, live, VidIQ.
 
 Зачем. личные имена и бренды, которые модель иначе пишет по-своему. Сюда же попадают пары вроде `live` / `life` и `WSL` / `VSL`.
 
