@@ -14,7 +14,7 @@ body:
     id: solution
     attributes:
       label: Как бы вы это сделали?
-      description: Необязательно, но полезно: опишите желаемое поведение или команду.
+      description: Необязательно, но полезно. Опишите желаемое поведение или команду.
   - type: textarea
     id: alternatives
     attributes:

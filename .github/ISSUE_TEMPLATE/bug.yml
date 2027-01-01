@@ -35,7 +35,7 @@ body:
     id: steps
     attributes:
       label: Как повторить
-      description: Шаги по порядку. Если ошибка плавающая — опишите, при каких условиях она появляется.
+      description: Шаги по порядку. Если ошибка появляется не всегда, опишите условия.
     validations:
       required: true
   - type: textarea
@@ -47,7 +47,7 @@ body:
         - `curl.exe -s http://127.0.0.1:8765/health`
         - последняя строка `server.log` с `hotwords=` и `decode_ms`
         - содержимое `overlay.log`
-        - сколько терминов в словаре: `hex.com vocabulary list --json`
+        - сколько терминов в словаре. Команда `hex.com vocabulary list --json`
       render: text
   - type: textarea
     id: extra
