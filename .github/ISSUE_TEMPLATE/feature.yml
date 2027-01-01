@@ -1,0 +1,22 @@
+name: Предложение
+description: Идея, как улучшить установку, оверлей или словарь.
+title: "[Идея] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает?
+      description: Что сейчас неудобно или чего не хватает?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Как бы вы это сделали?
+      description: Необязательно, но полезно: опишите желаемое поведение или команду.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Что уже пробовали
+      description: Обходные пути, другие инструменты, идеи.

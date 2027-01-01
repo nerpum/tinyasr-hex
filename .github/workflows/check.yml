@@ -1,0 +1,48 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'assets/**', 'fonts/**']
+  pull_request:
+    paths-ignore: ['**/*.md', 'assets/**', 'fonts/**']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python syntax (overlay)
+        shell: pwsh
+        run: |
+          python -m py_compile live-overlay.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: PowerShell syntax (scripts)
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($file in @('install.ps1', 'launch-server.ps1', 'uninstall.ps1')) {
+            $tokens = $null; $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $failed = $true
+              Write-Host "::error file=$file::$($errors[0].Message)"
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Vocabulary list is valid
+        shell: pwsh
+        run: |
+          $terms = Get-Content vocabulary/lexicon.txt -Encoding UTF8 | Where-Object { $_.Trim() -and -not $_.StartsWith('#') } | ForEach-Object { $_.Trim() }
+          if ($terms.Count -lt 10 -or $terms.Count -gt 128) { Write-Host "::error::lexicon.txt must contain 10..128 terms (Hex sends at most 128)"; exit 1 }
+          $dupes = $terms | Group-Object { $_.ToLowerInvariant() } | Where-Object { $_.Count -gt 1 }
+          if ($dupes) { Write-Host "::error::duplicate terms: $($dupes.Name -join ', ')"; exit 1 }
+          $joined = $terms -join ', '
+          if ([Text.Encoding]::UTF8.GetByteCount($joined) -gt 4096) { Write-Host "::error::lexicon.txt exceeds Hex's 4 KB prompt limit"; exit 1 }
+          Write-Host "OK: $($terms.Count) terms, $([Text.Encoding]::UTF8.GetByteCount($joined)) bytes"

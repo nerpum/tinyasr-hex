@@ -1,0 +1,17 @@
+# Runtime files created by install.ps1
+/models/
+/.venv/
+/tinyasr-server.exe
+*.log
+last.txt
+last.txt.tmp
+*.download
+*.partial
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

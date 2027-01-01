@@ -1,0 +1,56 @@
+name: Сообщение об ошибке
+description: Что-то не работает или распознаёт не так, как ожидалось.
+title: "[Баг] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете сделать проект лучше. Перед созданием темы поищите похожие среди открытых.
+
+        Не прикрепляйте личные записи голоса, токены и полные файлы настроек. Из логов достаточно одной-двух строк с `hotwords=` или `decode_ms`.
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      placeholder: "Windows 11 24H2, сборка 26100"
+    validations:
+      required: true
+  - type: input
+    id: hex
+    attributes:
+      label: Версия Hex
+      description: Вывод команды `hex.com --version`
+      placeholder: "hex 0.0.0-dev-2500"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Что произошло?
+      description: Опишите, что вы ожидали и что получилось на самом деле.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить
+      description: Шаги по порядку. Если ошибка плавающая — опишите, при каких условиях она появляется.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Диагностика
+      description: |
+        Что полезно проверить:
+        - `curl.exe -s http://127.0.0.1:8765/health`
+        - последняя строка `server.log` с `hotwords=` и `decode_ms`
+        - содержимое `overlay.log`
+        - сколько терминов в словаре: `hex.com vocabulary list --json`
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Ещё контекст
+      description: Антивирус, VPN, нестандартный порт, микрофон Bluetooth и всё, что может влиять.
