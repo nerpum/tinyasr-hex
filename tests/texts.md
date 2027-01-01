@@ -134,7 +134,7 @@ tests with Playwright.
 
 ## 8. Имена, бренды и ловушки алфавита
 
-Скажи Полине и Семёну, что Figma, Telegram и YouTube открываются через VPN. Claude Code
+Скажи Анне и Ивану, что Figma, Telegram и YouTube открываются через VPN. Claude Code
 и OpenCode это разные инструменты; Codex, Gemini и Antigravity тоже не путай. Включи
 live-режим, посмотри доклад в VidIQ и проверь ролик на YouTube. Закажи кофе в Coffee House
 на Пятой авеню.
